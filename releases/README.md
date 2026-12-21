@@ -10,7 +10,7 @@ The first version is `0.1.0`: the workflow is usable, while the instructions and
 
 ## Maintainer procedure
 
-1. Review the complete diff, run the example command from [CONTRIBUTING.md](../CONTRIBUTING.md), and check links from the files that will actually be committed. Preserve historical evidence; append a new run when its target or environment changes. Update the release note with what was verified and what remains open.
+1. Review the complete diff, run the checks from [CONTRIBUTING.md](../CONTRIBUTING.md), and check links from the files that will actually be committed. Preserve historical evidence and append a new run when its target or environment changes. Update the release note with what was verified and what remains open.
 2. Commit and push the reviewed changes. On GitHub, wait for every **Example checks** job to succeed for that exact commit. Check that the working tree is clean, `HEAD` is the intended release commit, and the tag does not already exist. Then create and push an annotated tag:
 
    ```sh

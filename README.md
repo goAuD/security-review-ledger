@@ -1,114 +1,119 @@
-
 # Security Review Ledger
 
 **A security review the next developer can pick up.**
 
-An Agent Skill that keeps performed checks, their evidence and known gaps in one versioned Markdown ledger. Each scenario has a stable ID, so a new reviewer can see what happened, what remains open and what needs checking again.
+Give your coding agent one feature to review. Get a Markdown record of the rules it found, the checks it actually ran and the questions still open. When a rule or implementation changes, keep the old evidence and recheck the affected scenarios.
 
-[Try it](#try-it) · [Read the example](examples/recipe-access/review.md) · [Discuss](https://github.com/goAuD/security-review-ledger/discussions) · [Contribute](CONTRIBUTING.md) · [Release notes](releases/README.md)
+[Try it in Codex](#try-it-in-codex) · [Read a review](examples/recipe-access/review.md) · [Follow a recheck](examples/recheck-needed/README.md) · [Contribute](CONTRIBUTING.md) · [Release notes](releases/README.md)
 
-![Synthetic recipe example: five tests cover three behavior groups; real session binding and shared-cache behavior remain open.](.github/assets/ledger-overview.svg)
+## The test passed. Why check again?
+
+A recipe client used to receive an ID and a title. Now it should receive **only the ID**. The old test still passes because it *requires* the field the new rule excludes.
+
+```mermaid
+flowchart TB
+  accTitle: SR-001 — Which test checks the new rule?
+  accDescr: A member may now receive only the recipe ID. T01 passed because it expected the title. T06 caught the extra title. After the title was removed, the same test passed on the corrected response.
+  rule("SR-001 · Recipe access<br/>Return only the ID")
+  rule -->|Old rule| old("T01 passes<br/>Expects ID and title")
+  rule -->|New rule| fail("T06 fails<br/>Extra title returned")
+  old -->|Keep the evidence| stale("Recheck needed<br/>Run T06 on this version")
+  fail -->|Remove the title| pass("T06 passes after the fix<br/>HTTP 200 with ID only")
+
+  classDef contract fill:#143352,stroke:#5489b6,color:#ffffff
+  classDef past fill:#eef3f8,stroke:#64748b,color:#1e293b
+  classDef pending fill:#fff7db,stroke:#b7791f,color:#713f12
+  classDef finding fill:#fff1f2,stroke:#be3455,color:#881337
+  classDef verified fill:#e6f9f2,stroke:#12826b,color:#064e3b
+  class rule contract
+  class old past
+  class stale pending
+  class fail finding
+  class pass verified
+```
+
+Follow one scenario through the [original pass](examples/recheck-needed/evidence/a1.tap), [failed comparison](examples/recheck-needed/evidence/a2.tap) and [successful recheck](examples/recheck-needed/evidence/a3.tap). The [ledger](examples/recheck-needed/README.md#sr-001) keeps all three. The fix is verified for this member and recipe.
+
+## Try it in Codex
+
+In the project you want to review, install the [published v0.1.2 skill](releases/v0.1.2.md). The [skills CLI](https://skills.sh/docs/cli) requires Node.js 22.20 or later. This command pins both versions and disables CLI telemetry for the install.
+
+```sh
+npx --yes skills@1.12.1 add goAuD/security-review-ledger@v0.1.2 --skill security-review-ledger --agent codex --project --copy --no-telemetry
+```
+
+For the latest changes on `main`, including the Codex display name and the updated review instructions, omit `@v0.1.2` from the repository name. Check the source revision in `skills-lock.json`.
+
+Open Codex in that project. Type `$` to select the skill or use the following prompt.
+
+> Use $security-review-ledger to review one access-controlled read in this project. Find the rule in the project, check one permitted case and one denied case where safe, and tell me what remains unverified. Keep it brief. Report here without changing the app.
+
+**Continue a review** when the code or requirements change.
+
+> Use $security-review-ledger to update our existing review of this feature. Identify which claims the change affects. Keep earlier attempts and append fresh evidence for those claims in the same private ledger. List proposed fixes separately.
+
+**Check whether a finding can close** using only supplied evidence.
+
+> Use $security-review-ledger to compare this finding, the reported fix and the latest CI output. Was the relevant behavior checked on the changed version? Give me the decision and the next step. Use only the supplied records. Do not rerun tests or edit files.
+
+The agent replies in your language. Ask for a file when you want a durable ledger. Choose an authorized private location for application evidence. Keep credentials, personal data and private logs out of shared reports.
+
+<details>
+<summary><strong>Use this checkout or another agent</strong></summary>
+
+The tag above installs the released skill. To evaluate the version in this checkout, open the repository in your agent and name the entry point explicitly. This also disambiguates [same-named Codex skills](https://developers.openai.com/codex/skills/).
+
+> Follow `skills/security-review-ledger/SKILL.md` in this checkout. Review `examples/recipe-access` against its written requirement. Run the local tests and return a short ledger using fresh evidence. Leave the example unchanged.
+
+For another client, copy the entire [skill directory](skills/security-review-ledger) to its documented skill location, or omit `--agent codex` from the install command and choose a client. The Markdown workflow itself requires no runtime. The example code lives in this repository and is separate from the installed skill.
+
+</details>
 
 ## Five passing tests. Two open questions.
 
-Two kitchens use the same recipe service. The [working example](examples/recipe-access/review.md) shows exactly what the tests establish and where their evidence stops.
+Two kitchens use the same recipe service. The [sample ledger](examples/recipe-access/review.md) links each scenario to its requirement, test and limits.
 
 | Checks performed | Known gaps and follow-up |
 | --- | --- |
 | **SR-001** — A member can read their kitchen's recipe. | **SR-004** — Does the real login system bind the session to the right kitchen? |
-| **SR-002** — Foreign and missing recipes have matching responses. A forged kitchen query or header also leaves a permitted read unchanged. | **SR-005** — Could a shared cache serve one kitchen's response to another? |
+| **SR-002** — Foreign and missing recipes have matching responses. A forged kitchen query or header leaves a permitted read unchanged. | **SR-005** — Could a shared cache serve one kitchen's response to another? |
 | **SR-003** — An anonymous request receives no recipe data. | Both questions need checks outside this in-memory fixture. |
 
-The two views point to the same scenario records. An unresolved finding can appear in both: the check happened, and work remains. A relevant change marks earlier evidence for recheck while keeping its history.
+### Run both examples
 
-## Try it
-
-From the project you want to review, choose the relevant client when prompted.
+From a checkout of this repository, run both commands with Node.js 22.20 or later. The tests call the handlers in memory. They need no server, accounts or package installation.
 
 ```sh
-npx skills add goAuD/security-review-ledger@v0.1.2 --skill security-review-ledger
-```
-
-Then give the agent a bounded task:
-
-> Use Security Review Ledger to review access to one recipe across two kitchens. Read the requirement, run the available local checks, and show the evidence alongside the known gaps. Keep any production assumptions explicit.
-
-The agent returns the ledger in the conversation unless you choose a suitable file location. The review uses Markdown and the tools already available in your project.
-
-<details>
-<summary><strong>Manual installation and local discovery</strong></summary>
-
-Copy the entire [skill folder](skills/security-review-ledger) into the project skill directory documented by your client. You can also give an agent the folder and ask it to follow its instructions.
-
-With a local checkout, discover the skill from the repository root:
-
-```sh
-npx skills add . --list
-```
-
-The [skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20 or later at the time of writing. Manual use of the Markdown instructions does not require Node.js. The CLI's optional install telemetry can be disabled with `DISABLE_TELEMETRY=1`; see its [telemetry documentation](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md#telemetry).
-
-</details>
-
-## Run the example in a minute
-
-Use Node.js 22.20 or later. The example calls the handler in memory, uses the built-in test runner and requires no package installation or server.
-
-```sh
-git clone https://github.com/goAuD/security-review-ledger.git
-cd security-review-ledger
 node --test --test-reporter=tap examples/recipe-access/read-recipe.test.mjs
+node --test --test-reporter=tap examples/recheck-needed/read-recipe.test.mjs
 ```
 
-Read the [requirement](examples/recipe-access/requirement.md), then compare your results with the [latest recorded run](examples/recipe-access/evidence/a3-20261106T092335Z.tap) and [sample ledger](examples/recipe-access/review.md). The ledger preserves the earlier three-test runs alongside the new five-test run, with each attempt's date, environment and file digests. Your run is new evidence.
+Compare your results with the [original rule](examples/recipe-access/requirement.md), the [revised rule](examples/recheck-needed/requirement.md) and the [recorded attempts](examples/recheck-needed/README.md#sr-001). Each command checks a different copy of the handler.
 
 ## What goes into a review
 
-[SKILL.md](skills/security-review-ledger/SKILL.md) defines the operating contract. Each scenario connects an expected behavior to its source, a procedure, an observed result, evidence and limits. Code-derived expectations stay labeled as assumptions. Unexecuted tests stay open.
-
-| File | Purpose |
+| Resource | What it helps you decide |
 | --- | --- |
-| [Skill instructions](skills/security-review-ledger/SKILL.md) | Define scope, check claims, preserve attempts and report in the user's language. |
-| [Ledger template](skills/security-review-ledger/assets/ledger-template.md) | Start a review with two views of one set of scenario records. |
-| [Standards references](skills/security-review-ledger/references/standards.md) | Select bounded mappings to ISO/IEC 27034-1, NIST SSDF and OWASP ASVS. |
-| [Local evidence guide](skills/security-review-ledger/references/local-evidence.md) | Select the project runtime, distinguish attempted from completed checks and preserve private evidence. |
+| [Skill instructions](skills/security-review-ledger/SKILL.md) | Which claims are supported, which are assumptions and which need a recheck? |
+| [Ledger template](skills/security-review-ledger/assets/ledger-template.md) | How do I connect a compact matrix, actual checks and known gaps without duplicating history? |
+| [Local evidence guide](skills/security-review-ledger/references/local-evidence.md) | Did the check reach the target and execute its assertion? Where can the evidence be kept privately? |
+| [Standards references](skills/security-review-ledger/references/standards.md) | Which published requirement is relevant, and what can this check actually establish? See the [worked mapping](examples/recipe-access/review.md#sr-002). |
 
-Use the scenario matrix to find the latest attempt. Its record shows whether the check reached its target and completed the relevant assertion. When a standard helps explain an expectation, the record can link its published requirement to a specific test or open question. See the [worked mapping](examples/recipe-access/review.md#sr-002) and the [v0.1.2 release notes](releases/v0.1.2.md).
-
-Conclusions apply to the examined scope. Standards references do not establish compliance, and an empty gap list does not establish complete coverage. Keep private application reports in an authorized location; the examples here use synthetic data.
-
-## Help shape the next review
-
-Useful contributions include a clearer instruction, a small synthetic example or a reproducible report from a client you use. Two focused tasks are open:
-
-- [Add a small `recheck-needed` example](https://github.com/goAuD/security-review-ledger/issues/1) — preserve an old result while recording a changed requirement and a fresh check. **Good first issue.**
-- [Verify one Claude Code workflow](https://github.com/goAuD/security-review-ledger/issues/2) — run the synthetic example in an actual client session and document its evidence and limits. **Help wanted.**
-
-Share your experience or ask a question in the [welcome discussion](https://github.com/goAuD/security-review-ledger/discussions/3). For a concrete change, start with [CONTRIBUTING.md](CONTRIBUTING.md), [suggest an improvement](https://github.com/goAuD/security-review-ledger/issues/new?template=improvement.md), or fork the repo and open a pull request. You do not need a collaborator invitation. Report vulnerabilities through the [private security channel](SECURITY.md).
+A failing check can belong in both views. The attempt happened and the finding still needs work. Passing tests and an empty gap list cannot establish full coverage or compliance.
 
 ## Compatibility and evidence
 
-The skill follows the [open Agent Skills format](https://agentskills.io/specification) and is listed on [skills.sh](https://www.skills.sh/goaud/security-review-ledger/security-review-ledger). Client permissions determine which checks an agent can run.
+The skill follows the [Agent Skills format](https://agentskills.io/specification) and is listed on [skills.sh](https://www.skills.sh/goaud/security-review-ledger/security-review-ledger). The client and project determine which checks can run.
 
-| Check | Evidence and boundary |
+| Check | Evidence and limits |
 | --- | --- |
-| Recipe handler | All five tests passed in each release job on Linux and Windows with Node.js 22.20.0 and 24. [Example ledger](examples/recipe-access/review.md) · [v0.1.2 CI run](https://github.com/goAuD/security-review-ledger/actions/runs/44270655242) |
-| Codex and Claude Code installation | Fresh Windows installations with skills CLI 1.7.6 and Node.js 22.23.5 matched all five files in the `v0.1.2` tag for both clients. [Installation evidence](releases/v0.1.2.md#verification) |
-| Agent behavior | In a synthetic Codex review, two draft-preview checks passed and a skipped gateway check stayed open. An actual Claude Code workflow remains an open check. [v0.1.2 trial](releases/v0.1.2.md#verification) · [Earlier paired Codex trials](releases/v0.1.1.md#verification) |
-| Automated checks | [GitHub Actions](https://github.com/goAuD/security-review-ledger/actions/workflows/checks.yml) runs the example on Linux and Windows with Node.js 22.20.0 and 24. Inspect the run for the revision you use. |
+| Codex | [Practice prompts and observed results](tests/agent-trials.md) · [v0.1.2 workflow check](releases/v0.1.2.md#verification) · [Earlier paired trials](releases/v0.1.1.md#verification) |
+| Installation | [v0.1.2 verification](releases/v0.1.2.md#verification) recorded byte-for-byte copies for Codex and Claude Code on Windows. A Claude Code review session is still [open for a volunteer](https://github.com/goAuD/security-review-ledger/issues/2). |
+| Automated checks | [GitHub Actions](.github/workflows/checks.yml) checks package resources and both examples on Linux and Windows with Node.js 22.20.0 and 24. Check the [run for your revision](https://github.com/goAuD/security-review-ledger/actions/workflows/checks.yml). |
 
-<details>
-<summary><strong>Recorded installation check · 2026-11-06</strong></summary>
+## Help shape the next review
 
-On 2026-11-06, the skills CLI 1.7.6 installed the [reviewed revision](https://github.com/goAuD/security-review-ledger/commit/9b9aad4a42af110f2dc5e95d0769bea5473e503b) from public GitHub into a fresh project on Node.js 24.22.1. The command used was:
-
-```sh
-npx --yes skills@1.7.6 add goAuD/security-review-ledger --skill security-review-ledger --agent codex --agent claude-code --copy --yes
-```
-
-The four files installed for each client matched the originals byte for byte. The CLI recorded `skills/security-review-ledger/SKILL.md` as the source. This check covered installation into `.agents/skills/` and `.claude/skills/`.
-
-</details>
+Tell us about a check your agent misinterpreted or a step that made a review hard to resume. Use synthetic data. [Join the discussion](https://github.com/goAuD/security-review-ledger/discussions/3), [suggest an improvement](https://github.com/goAuD/security-review-ledger/issues/new?template=improvement.md) or [contribute a change](CONTRIBUTING.md). Please report vulnerabilities through the [private security channel](SECURITY.md).
 
 ## License
 

@@ -4,10 +4,10 @@ Describe the concrete problem and the resulting behavior. Link an issue if one e
 
 ## Verification
 
-List the exact checks performed, their results and any limits. For instruction changes, describe the scenario tried and the agent client used. Mark checks that did not run.
+List the exact checks performed, their results and any limits. For instruction changes, describe the scenario tried and the agent client used (see `tests/agent-trials.md`). Mark checks that did not run.
 
 ```sh
-node --test --test-reporter=tap examples/recipe-access/read-recipe.test.mjs
+node --test --test-reporter=tap tests/skill-package.test.mjs examples/recipe-access/read-recipe.test.mjs examples/recheck-needed/read-recipe.test.mjs
 ```
 
 ## Review notes

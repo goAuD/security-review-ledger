@@ -31,5 +31,9 @@ jobs:
           package-manager-cache: false
       - name: Record runtime
         run: node --version
+      - name: Check bundled skill resources
+        run: node --test --test-reporter=tap tests/skill-package.test.mjs
       - name: Run the synthetic recipe example
         run: node --test --test-reporter=tap examples/recipe-access/read-recipe.test.mjs
+      - name: Recheck the revised recipe response
+        run: node --test --test-reporter=tap examples/recheck-needed/read-recipe.test.mjs
