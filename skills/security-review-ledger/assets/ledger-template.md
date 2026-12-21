@@ -1,51 +1,50 @@
-# Security review ledger — <feature>
+# Security review ledger — [feature]
 
-Review date, target revision or content digest, working-tree changes and environment: <values>.
-Scope and entry point: <asset, actor, boundary>.
-Expected behavior and its source: <requirement, decision or named assumption>.
-Exclusions and assumptions: <where this review stops>.
-Storage and preservation: <conversation or authorized file location; evidence naming and retained procedure versions>.
+**Decision.** [Strongest supported conclusion, impact and most important limit.]
 
-## Requirements and hypotheses
-
-| ID | Expected behavior or open question | Source and authority |
-| --- | --- | --- |
-| <R-ID / H-ID> | <observable rule, or explicitly unresolved expectation> | <requirement, owner decision, or code-derived hypothesis> |
+**Scope.** [Date, target revision or content digest, relevant changes, entry point, actor, asset and trust boundary. Name excluded paths.]
 
 ## Scenario matrix
 
-For multiple scenarios, use this index; keep the full evidence in the records below.
-
-| Scenario | Expectation reference | Current state | Latest attempt / evidence | Remaining gap |
+| Scenario | Rule or open question | Current state | Latest attempt and evidence | Gap or next check |
 | --- | --- | --- | --- | --- |
-| <SR-ID link> | <R-ID / H-ID> | <state> | <attempt ID, method and evidence link> | <gap link or none identified within bounds> |
+| [SR-001](#sr-001) | [R1, source or hypothesis] | [state] | [A1, date, method, result and evidence] | [specific open work or none identified within scope] |
+
+For a brief answer, keep the decision, scope and matrix. Cite shared commands once and use inline evidence instead of links to omitted records. One claim can fit in a paragraph. For a detailed ledger, use the sections below as needed. Replace placeholders, omit empty sections and preserve existing IDs.
+
+## Requirements and hypotheses
+
+| ID | Observable rule or unresolved decision | Source and authority |
+| --- | --- | --- |
+| R1 | [Expected behavior for these inputs] | [Versioned policy, requirement or owner decision] |
+| H1 | [Question needing confirmation] | [Origin of hypothesis and who can decide it] |
 
 ## Checks performed
 
-| Scenario / attempt | Procedure, named test or manual check | Execution reached | Actual outcome and evidence | Bounds |
-| --- | --- | --- | --- | --- |
-| <SR-ID / A1> | <method and test name> | <attempt started; target reached; assertion/comparison completed; or not applicable> | <observed result, evidence reference> | <cases and environment covered> |
-
-If counts help, report completed comparisons, blocked/skipped checks and observations with unresolved expectations separately. Counts do not measure security coverage.
+| Scenario / attempt | Method and execution | Observed outcome | Evidence and bounds |
+| --- | --- | --- | --- |
+| [SR-001](#sr-001) / A1 | [Named test or inspection, target reached, comparison completed or blocked] | [Actual result] | [Evidence link, covered cases] |
 
 ## Known gaps and follow-up
 
-| Scenario | Open question or unresolved finding | Why open and why it matters | Priority and next check |
+| Scenario | Unresolved finding or question | Origin, impact and blocker | Priority and next check |
 | --- | --- | --- | --- |
-| <SR-ID> | <precise scenario, origin> | <blocker, possible impact> | <priority, concrete procedure> |
+| [SR-001](#sr-001) | [What remains open] | [Why it matters and why this run cannot settle it] | [Specific procedure or decision] |
 
 ## Scenario records
 
-### <SR-ID> — <short title>
+### SR-001
 
-- **Current state** <one state from the skill>.
-- **Basis and impact** <source of expectation or labeled hypothesis, affected actor or asset>.
-- **Expected** <observable condition, input and expected result>.
-- **Standards mapping** (optional) <link to the applicable edition and identifier, related attempt or gap, and limit of the evidence>.
-- **History** <append attempts without overwriting earlier evidence>.
-  - <A1, date, target revision and relevant environment>. <Method, command/run ID or exact manual steps, test names and inputs>. <Attempt/target/comparison status, observed result, sanitized evidence and procedure-version reference, limit>.
-- **Open work** <remaining portion or finding, prerequisite, proposed check, recheck trigger>.
+**[Claim] — [current state].** [Current expectation ID, actor, inputs, affected asset and impact.]
+
+- **A1 · [date, target and environment].** [Rule version and expected result at the time. Command or run ID, named test or precise manual comparison, observed result, execution limits and sanitized evidence link.]
+- **Change · [date, if relevant].** [What changed, why A1 no longer decides the current claim, and the affected IDs. Mark the current state `recheck-needed` until an appropriate comparison settles it.]
+- **A2 · [only if attempted].** [New target, expectation, procedure, evidence and result. State whether the prior gap or finding remains open and why.]
+
+**Open work.** [Missing evidence, prerequisite, trigger for another review or corrective change and successful recheck that closed a finding.]
+
+**Optional standards mapping.** [Edition, identifier, project authority or background role, related attempt or gap, and limits.]
 
 ## Next checks
 
-1. <highest-impact feasible next check and why>
+1. [Highest-impact open item, next action and reason. Include up to three.]

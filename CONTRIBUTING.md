@@ -4,7 +4,7 @@ Contributions to the skill, examples and documentation are welcome. You do not n
 
 ## Start small
 
-- Add a synthetic example showing a `partial` result or a `recheck-needed` update while preserving the earlier evidence.
+- Add a synthetic example showing a `partial` result or a blocked attempt. See how the [recheck example](examples/recheck-needed/README.md) preserves earlier evidence.
 - Run the workflow in an actual agent client and document the client version, target revision, steps, observed results and limits. Installing files alone does not demonstrate that the workflow ran.
 - Clarify an instruction that led to an ambiguous or unsupported review conclusion.
 
@@ -22,13 +22,13 @@ Use [Discussions](https://github.com/goAuD/security-review-ledger/discussions) f
 
    Use an EditorConfig-aware editor to keep UTF-8, LF line endings and two-space indentation. [.editorconfig](.editorconfig) controls editing defaults; [.gitattributes](.gitattributes) keeps checked-out text consistent across platforms. File digests in recorded reviews refer to exact bytes.
 
-3. Run the example from the repository root with Node.js 22.20 or later:
+3. Run the package checks and both examples from the repository root with Node.js 22.20 or later.
 
    ```sh
-   node --test --test-reporter=tap examples/recipe-access/read-recipe.test.mjs
+   node --test --test-reporter=tap tests/skill-package.test.mjs examples/recipe-access/read-recipe.test.mjs examples/recheck-needed/read-recipe.test.mjs
    ```
 
-   For instruction or template changes, also try one relevant scenario with an agent. Record what actually ran and what remains unverified. If you cannot run a check, explain that in the pull request.
+   The package checks compare the licenses and resolve the entry point's inline resource links against the files shipped in `assets/` and `references/`. For instruction or template changes, also try a relevant [agent trial](tests/agent-trials.md). Record what actually ran and what remains unverified. If you cannot run a check, explain that in the pull request.
 
 4. Commit and push your branch to your fork, then open a pull request against `main`. Explain the problem, the resulting behavior and the checks performed.
 
