@@ -2,7 +2,7 @@
 
 Use the [GitHub Releases page](https://github.com/goAuD/security-review-ledger/releases) to check publication status. The links below preserve the notes and evidence for each version.
 
-- [v0.2.0 — Codex reviews and evidence-based rechecks](v0.2.0.md)
+- [v0.2.0 — Codex reviews and evidence-based rechecks](v0.2.0.md) · [Published release](https://github.com/goAuD/security-review-ledger/releases/tag/v0.2.0)
 - [v0.1.2 — standards references and review evidence](v0.1.2.md) · [Published release](https://github.com/goAuD/security-review-ledger/releases/tag/v0.1.2)
 - [v0.1.1 — evidence precision](v0.1.1.md) · [Published release](https://github.com/goAuD/security-review-ledger/releases/tag/v0.1.1)
 - [v0.1.0 — initial public release](v0.1.0.md) · [Published release](https://github.com/goAuD/security-review-ledger/releases/tag/v0.1.0)
