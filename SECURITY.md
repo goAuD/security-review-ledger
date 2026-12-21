@@ -14,4 +14,4 @@ Ordinary documentation improvements and non-sensitive bugs can use [GitHub issue
 
 Report vulnerabilities found in another project while using this skill to that project's maintainers through their security reporting process. This repository is not a place to publish third-party security findings.
 
-Security fixes are developed on `main` and included in the next release. Older releases do not have separate maintenance branches. Include the affected revision even when you cannot reproduce the concern on the latest version.
+Report issues against the affected tag or commit, even if the latest version behaves differently. Fixes reach `main` through pull requests and ship in a new release. Older releases do not have separate maintenance branches.

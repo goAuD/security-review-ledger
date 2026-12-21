@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions to the skill, examples and documentation are welcome. You do not need a collaborator invitation: fork this repository and open a pull request.
+Contributions to the skill, examples and documentation are welcome. Anyone can fork this repository and open a pull request.
 
 ## Start small
 
@@ -12,15 +12,15 @@ Use [Discussions](https://github.com/goAuD/security-review-ledger/discussions) f
 
 ## Make a change
 
-1. Fork the repository, clone your fork and create a branch:
+1. Fork the repository, clone your fork and create a branch.
 
    ```sh
    git switch -c improve-ledger-example
    ```
 
-2. Read [the skill](skills/security-review-ledger/SKILL.md) and [the example requirement](examples/recipe-access/requirement.md). Keep the change focused. Use English for shared instructions and documentation; generated reviews use the user's language.
+2. Read [the skill](skills/security-review-ledger/SKILL.md) and [the example requirement](examples/recipe-access/requirement.md). Keep the change focused. Use English for shared instructions and documentation. Generated reviews use the user's language.
 
-   Use an EditorConfig-aware editor to keep UTF-8, LF line endings and two-space indentation. [.editorconfig](.editorconfig) controls editing defaults; [.gitattributes](.gitattributes) keeps checked-out text consistent across platforms. File digests in recorded reviews refer to exact bytes.
+   Use an EditorConfig-aware editor to keep UTF-8, LF line endings and two-space indentation. [.editorconfig](.editorconfig) controls editing defaults. [.gitattributes](.gitattributes) keeps checked-out text consistent across platforms. File digests in recorded reviews refer to exact bytes.
 
 3. Run the package checks and both examples from the repository root with Node.js 22.20 or later.
 
@@ -28,13 +28,17 @@ Use [Discussions](https://github.com/goAuD/security-review-ledger/discussions) f
    node --test --test-reporter=tap tests/skill-package.test.mjs examples/recipe-access/read-recipe.test.mjs examples/recheck-needed/read-recipe.test.mjs
    ```
 
-   The package checks compare the licenses and resolve the entry point's inline resource links against the files shipped in `assets/` and `references/`. For instruction or template changes, also try a relevant [agent trial](tests/agent-trials.md). Record what actually ran and what remains unverified. If you cannot run a check, explain that in the pull request.
+   The [package checks](tests/skill-package.test.mjs) verify the file inventory, licenses and inline resource links. When deliberately adding or removing a bundled file, update the inventory in the same change. Keep scratch files and private reviews outside the skill directory.
+
+   For instruction or template changes, also try a relevant [agent trial](tests/agent-trials.md). Record what actually ran and what remains unverified. If you cannot run a check, explain that in the pull request.
 
 4. Commit and push your branch to your fork, then open a pull request against `main`. Explain the problem, the resulting behavior and the checks performed.
 
-The [main branch ruleset](https://github.com/goAuD/security-review-ledger/rules/26684736) requires a pull request, an up-to-date branch, all four recipe-example CI checks and resolved review conversations before merging. Force pushes and deletion of `main` are blocked, with no bypass actors. The required approval count is currently zero so the solo maintainer can merge their own pull requests after checks pass.
+## Merge and release safeguards
 
-If a change renames CI jobs or changes the Node.js matrix, coordinate the required check names in the ruleset with the maintainer so merges do not wait for a check that no longer runs.
+The [main branch ruleset](https://github.com/goAuD/security-review-ledger/rules/26684736) requires a pull request, an up-to-date branch, all four CI jobs and resolved review conversations. It blocks force pushes and deletion. The rules apply to maintainers and integrations too. No additional reviewer is required, so a solo maintainer can merge after the checks pass.
+
+Pin GitHub Actions to full commit SHAs and note the release version alongside each pin. If you rename jobs or change the Node.js matrix, coordinate the required checks with the maintainer. The [release tag ruleset](https://github.com/goAuD/security-review-ledger/rules/26685521) blocks updates and deletion of `v*` tags. Publish corrections under a new version.
 
 ## Preserve the review contract
 

@@ -36,15 +36,13 @@ Follow one scenario through the [original pass](examples/recheck-needed/evidence
 
 ## Try it in Codex
 
-In the project you want to review, install the [published v0.1.2 skill](releases/v0.1.2.md). The [skills CLI](https://skills.sh/docs/cli) requires Node.js 22.20 or later. This command pins both versions and disables CLI telemetry for the install.
+In the project you want to review, install [Security Review Ledger v0.2.0](releases/v0.2.0.md). The [skills CLI](https://skills.sh/docs/cli) requires Node.js 22.20 or later. This command pins both versions and disables CLI telemetry for the install.
 
 ```sh
-npx --yes skills@1.12.1 add goAuD/security-review-ledger@v0.1.2 --skill security-review-ledger --agent codex --project --copy --no-telemetry
+npx --yes skills@1.12.1 add goAuD/security-review-ledger@v0.2.0 --skill security-review-ledger --agent codex --project --copy --no-telemetry
 ```
 
-For the latest changes on `main`, including the Codex display name and the updated review instructions, omit `@v0.1.2` from the repository name. Check the source revision in `skills-lock.json`.
-
-Open Codex in that project. Type `$` to select the skill or use the following prompt.
+For use across projects, replace `--project` with `--global`. Choose one scope to avoid duplicate entries. Open Codex and type `$` to select the skill, or try this prompt.
 
 > Use $security-review-ledger to review one access-controlled read in this project. Find the rule in the project, check one permitted case and one denied case where safe, and tell me what remains unverified. Keep it brief. Report here without changing the app.
 
@@ -61,7 +59,7 @@ The agent replies in your language. Ask for a file when you want a durable ledge
 <details>
 <summary><strong>Use this checkout or another agent</strong></summary>
 
-The tag above installs the released skill. To evaluate the version in this checkout, open the repository in your agent and name the entry point explicitly. This also disambiguates [same-named Codex skills](https://developers.openai.com/codex/skills/).
+For a project installation, check the source revision in `skills-lock.json`. To evaluate this checkout directly, open the repository in your agent and name the entry point explicitly. This also disambiguates [same-named Codex skills](https://developers.openai.com/codex/skills/).
 
 > Follow `skills/security-review-ledger/SKILL.md` in this checkout. Review `examples/recipe-access` against its written requirement. Run the local tests and return a short ledger using fresh evidence. Leave the example unchanged.
 
@@ -107,8 +105,8 @@ The skill follows the [Agent Skills format](https://agentskills.io/specification
 
 | Check | Evidence and limits |
 | --- | --- |
-| Codex | [Practice prompts and observed results](tests/agent-trials.md) · [v0.1.2 workflow check](releases/v0.1.2.md#verification) · [Earlier paired trials](releases/v0.1.1.md#verification) |
-| Installation | [v0.1.2 verification](releases/v0.1.2.md#verification) recorded byte-for-byte copies for Codex and Claude Code on Windows. A Claude Code review session is still [open for a volunteer](https://github.com/goAuD/security-review-ledger/issues/2). |
+| Codex | [Practice prompts and observed results](tests/agent-trials.md) cover a first review, a rule change and a skipped recheck. [Earlier paired trials](releases/v0.1.1.md#verification) are preserved. |
+| Installation | See the [v0.2.0 verification notes](releases/v0.2.0.md#verification). A Claude Code review session is still [open for a volunteer](https://github.com/goAuD/security-review-ledger/issues/2). |
 | Automated checks | [GitHub Actions](.github/workflows/checks.yml) checks package resources and both examples on Linux and Windows with Node.js 22.20.0 and 24. Check the [run for your revision](https://github.com/goAuD/security-review-ledger/actions/workflows/checks.yml). |
 
 ## Help shape the next review
