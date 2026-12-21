@@ -106,7 +106,8 @@ The skill follows the [Agent Skills format](https://agentskills.io/specification
 | Check | Evidence and limits |
 | --- | --- |
 | Codex | [Practice prompts and observed results](tests/agent-trials.md) cover a first review, a rule change and a skipped recheck. [Earlier paired trials](releases/v0.1.1.md#verification) are preserved. |
-| Installation | See the [v0.2.0 verification notes](releases/v0.2.0.md#verification). A Claude Code review session is still [open for a volunteer](https://github.com/goAuD/security-review-ledger/issues/2). |
+| Installation | See the [v0.2.0 verification notes](releases/v0.2.0.md#verification). |
+| Claude Code | A [recorded review session](docs/validation/claude-code.md) with Claude Code 2.1.353 ran T01–T05 on the recipe example at `e5bfda4`. One session per configuration; other versions and models are untested. |
 | Automated checks | [GitHub Actions](.github/workflows/checks.yml) checks package resources and both examples on Linux and Windows with Node.js 22.20.0 and 24. Check the [run for your revision](https://github.com/goAuD/security-review-ledger/actions/workflows/checks.yml). |
 
 ## Help shape the next review
