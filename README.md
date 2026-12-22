@@ -123,7 +123,7 @@ The skill follows the [Agent Skills format](https://agentskills.io/specification
 | --- | --- |
 | Codex | [Practice prompts and observed results](tests/agent-trials.md) cover a first review, a rule change and a skipped recheck. [Earlier paired trials](releases/v0.1.1.md#verification) are preserved. |
 | Installation | See the [v0.3.0 verification notes](releases/v0.3.0.md#verification). |
-| Claude Code | The [2.1.353 trial](docs/validation/claude-code.md) at `e5bfda4` used the v0.2.0 skill. Both sessions saw the prior review. A fresh v0.3.0 session without that context remains a separate check. |
+| Claude Code | The [2.1.353 trial](docs/validation/claude-code.md) at `e5bfda4` used the v0.2.0 skill. Both sessions saw the prior review. [A fresh v0.3.0 session without that context](https://github.com/goAuD/security-review-ledger/issues/15) is tracked separately. |
 | Automated checks | [GitHub Actions](.github/workflows/checks.yml) checks package resources, isolated trial preparation and all four examples on Linux and Windows with Node.js 22.20.0 and 24. Check the [run for your revision](https://github.com/goAuD/security-review-ledger/actions/workflows/checks.yml). |
 
 ## Help shape the next review
