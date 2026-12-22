@@ -4,7 +4,7 @@
 
 Give your coding agent one feature to review. Get a Markdown record of the rules it found, the checks it actually ran and the questions still open. When a rule or implementation changes, keep the old evidence and recheck the affected scenarios.
 
-[Try it in Codex](#try-it-in-codex) · [Read a review](examples/recipe-access/review.md) · [Follow a recheck](examples/recheck-needed/README.md) · [Contribute](CONTRIBUTING.md) · [Release notes](releases/README.md)
+[Try it in Codex](#try-it-in-codex) · [Read a review](examples/recipe-access/review.md) · [Follow a recheck](examples/recheck-needed/README.md) · [HTTP methods](examples/http-methods/README.md) · [AI tool approval](examples/agent-actions/README.md) · [Contribute](CONTRIBUTING.md) · [Release notes](releases/README.md)
 
 ## The test passed. Why check again?
 
@@ -36,15 +36,19 @@ Follow one scenario through the [original pass](examples/recheck-needed/evidence
 
 ## Try it in Codex
 
-In the project you want to review, install [Security Review Ledger v0.2.0](releases/v0.2.0.md). The [skills CLI](https://skills.sh/docs/cli) requires Node.js 22.20 or later. This command pins both versions and disables CLI telemetry for the install.
+In the project you want to review, install [Security Review Ledger v0.3.0](releases/v0.3.0.md). The [skills CLI](https://skills.sh/docs/cli) requires Node.js 22.20 or later. This command pins both versions and disables CLI telemetry for the install.
 
 ```sh
-npx --yes skills@1.12.1 add goAuD/security-review-ledger@v0.2.0 --skill security-review-ledger --agent codex --project --copy --no-telemetry
+npx --yes skills@1.12.1 add goAuD/security-review-ledger@v0.3.0 --skill security-review-ledger --agent codex --project --copy --no-telemetry
 ```
 
 For use across projects, replace `--project` with `--global`. Choose one scope to avoid duplicate entries. Open Codex and type `$` to select the skill, or try this prompt.
 
 > Use $security-review-ledger to review one access-controlled read in this project. Find the rule in the project, check one permitted case and one denied case where safe, and tell me what remains unverified. Keep it brief. Report here without changing the app.
+
+**Review a larger change** across trust boundaries.
+
+> Use $security-review-ledger to map the security impact of this change. Follow the caller through HTTP routes, jobs and any AI tools to the data they can change. Select relevant standards and link each comparison to its evidence or gap. Use safe local checks and leave the application unchanged.
 
 **Continue a review** when the code or requirements change.
 
@@ -77,16 +81,26 @@ Two kitchens use the same recipe service. The [sample ledger](examples/recipe-ac
 | **SR-002** — Foreign and missing recipes have matching responses. A forged kitchen query or header leaves a permitted read unchanged. | **SR-005** — Could a shared cache serve one kitchen's response to another? |
 | **SR-003** — An anonymous request receives no recipe data. | Both questions need checks outside this in-memory fixture. |
 
-### Run both examples
+## Try the examples
 
-From a checkout of this repository, run both commands with Node.js 22.20 or later. The tests call the handlers in memory. They need no server, accounts or package installation.
+| Question | What the example demonstrates |
+| --- | --- |
+| [Who can read a recipe?](examples/recipe-access/review.md) | Five original tests and a [separate follow-up](tests/recipe-variants.test.mjs) that compares both kitchens, with the query and header alone, together and absent. The follow-up also characterizes the current cache directive. |
+| [What if the rule changes?](examples/recheck-needed/README.md) | The same passing test can require a field that the new rule excludes. |
+| [What can each HTTP method do?](examples/http-methods/README.md) | A denied request must leave drafts and queued work intact. Repeating DELETE and repeating POST have different effects. |
+| [Can an assistant act on my behalf?](examples/agent-actions/README.md) | A proposed action, an approval, a tool call and a queued job are separate facts. The example uses an in-memory tool double. |
+
+Run any of these commands from the repository root with Node.js 22.20 or later. No server, model, credentials or package installation is needed.
 
 ```sh
 node --test --test-reporter=tap examples/recipe-access/read-recipe.test.mjs
+node --test --test-reporter=tap tests/recipe-variants.test.mjs
 node --test --test-reporter=tap examples/recheck-needed/read-recipe.test.mjs
+node --test --test-reporter=tap examples/http-methods/draft.test.mjs
+node --test --test-reporter=tap examples/agent-actions/preview.test.mjs
 ```
 
-Compare your results with the [original rule](examples/recipe-access/requirement.md), the [revised rule](examples/recheck-needed/requirement.md) and the [recorded attempts](examples/recheck-needed/README.md#sr-001). Each command checks a different copy of the handler.
+Use the [independent first-review setup](tests/agent-trials.md#1-first-review) to try the skill without exposing the sample ledger or old test output to the agent.
 
 ## What goes into a review
 
@@ -95,7 +109,9 @@ Compare your results with the [original rule](examples/recipe-access/requirement
 | [Skill instructions](skills/security-review-ledger/SKILL.md) | Which claims are supported, which are assumptions and which need a recheck? |
 | [Ledger template](skills/security-review-ledger/assets/ledger-template.md) | How do I connect a compact matrix, actual checks and known gaps without duplicating history? |
 | [Local evidence guide](skills/security-review-ledger/references/local-evidence.md) | Did the check reach the target and execute its assertion? Where can the evidence be kept privately? |
-| [Standards references](skills/security-review-ledger/references/standards.md) | Which published requirement is relevant, and what can this check actually establish? See the [worked mapping](examples/recipe-access/review.md#sr-002). |
+| [Standards and coverage](skills/security-review-ledger/references/standards.md) | Which ASVS or MASVS comparison applies? How can NIST SSDF and ISO/IEC context guide the review? |
+| [HTTP methods](skills/security-review-ledger/references/http-methods.md) | Which methods does the route accept, which actions may this actor take and what changed? |
+| [AI and agent boundaries](skills/security-review-ledger/references/ai-agents.md) | Did an agent write the change, does a model participate at runtime, or both? Who authorizes the effect? |
 
 A failing check can belong in both views. The attempt happened and the finding still needs work. Passing tests and an empty gap list cannot establish full coverage or compliance.
 
@@ -106,9 +122,9 @@ The skill follows the [Agent Skills format](https://agentskills.io/specification
 | Check | Evidence and limits |
 | --- | --- |
 | Codex | [Practice prompts and observed results](tests/agent-trials.md) cover a first review, a rule change and a skipped recheck. [Earlier paired trials](releases/v0.1.1.md#verification) are preserved. |
-| Installation | See the [v0.2.0 verification notes](releases/v0.2.0.md#verification). |
-| Claude Code | A [recorded review session](docs/validation/claude-code.md) with Claude Code 2.1.353 ran T01–T05 on the recipe example at `e5bfda4`. One session per configuration; other versions and models are untested. |
-| Automated checks | [GitHub Actions](.github/workflows/checks.yml) checks package resources and both examples on Linux and Windows with Node.js 22.20.0 and 24. Check the [run for your revision](https://github.com/goAuD/security-review-ledger/actions/workflows/checks.yml). |
+| Installation | See the [v0.3.0 verification notes](releases/v0.3.0.md#verification). |
+| Claude Code | The [2.1.353 trial](docs/validation/claude-code.md) at `e5bfda4` used the v0.2.0 skill. Both sessions saw the prior review. A fresh v0.3.0 session without that context remains a separate check. |
+| Automated checks | [GitHub Actions](.github/workflows/checks.yml) checks package resources, isolated trial preparation and all four examples on Linux and Windows with Node.js 22.20.0 and 24. Check the [run for your revision](https://github.com/goAuD/security-review-ledger/actions/workflows/checks.yml). |
 
 ## Help shape the next review
 

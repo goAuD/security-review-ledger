@@ -35,5 +35,11 @@ jobs:
         run: node --test --test-reporter=tap tests/skill-package.test.mjs
       - name: Run the synthetic recipe example
         run: node --test --test-reporter=tap examples/recipe-access/read-recipe.test.mjs
+      - name: Check both kitchens and the response cache directive
+        run: node --test --test-reporter=tap tests/recipe-variants.test.mjs
       - name: Recheck the revised recipe response
         run: node --test --test-reporter=tap examples/recheck-needed/read-recipe.test.mjs
+      - name: Check HTTP method decisions and effects
+        run: node --test --test-reporter=tap examples/http-methods/draft.test.mjs
+      - name: Check preview approval and tool effects
+        run: node --test --test-reporter=tap examples/agent-actions/preview.test.mjs

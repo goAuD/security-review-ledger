@@ -14,11 +14,26 @@ Consider a local suite that exits with code 0.
 
 | Check | What happened | What the ledger can say |
 | --- | --- | --- |
-| T01 | The relevant assertion completed and met a sourced expectation. | No issue observed for that claim and fixture. |
-| T02 | Fixture creation was blocked. The target and assertion did not run. | Inconclusive attempt. Name the missing prerequisite and next check. |
+| E1 | The relevant assertion completed and met a sourced expectation. | No issue observed for that claim and fixture. |
+| E2 | Fixture creation was blocked. The target and assertion did not run. | Inconclusive attempt. Name the missing prerequisite and next check. |
 | P01 | A configuration getter returned 30 seconds. No deadline was specified. | Actual latency is unknown. Establish the timing requirement and measure the behavior separately. |
 
-For structured evidence, separate `attempted`, `target_reached` and `assertion_executed`. Use `null` or an explicit not-applicable value for fields that do not describe a source inspection or observation-only probe. Record the outcome separately. An assertion can run and fail.
+For a consequential claim, distinguish the request to run a check from the command starting. Keep existing `attempted`, `target_reached` and `assertion_executed` fields. If useful, add `command_started` or record the stage in prose.
+
+| Evidence | Requested | Started | Target reached | Assertion ran |
+| --- | --- | --- | --- | --- |
+| Permission denied before launch | yes | no | no | no |
+| Runner started, named case skipped before setup | yes | yes | no | no |
+| Handler returned, comparison crashed before the assertion | yes | yes | yes | no |
+| Expected and observed values differed in a completed assertion | yes | yes | yes | yes |
+
+Record an unknown stage as unknown. Use `n/a` for an inapplicable stage, such as command launch in a manual source review. Keep every material attempt, including denied requests and later successes. A denied helper can leave the revision unknown even if the test ran. Respect a denied action and report the prerequisite. Do not retry it through another tool to evade the restriction.
+
+## Keep evidence attributable
+
+- Attribute provided logs to their run, date and source. Report what you compared yourself separately. Never infer a numeric exit code from a tool's success indicator.
+- When a digest matters, record the algorithm, artifact and exact bytes covered. Copy the full tool value and compare it with the source before sharing. If only a shortened value is available, mark it incomplete. If two values conflict, preserve both sources and leave the identity unresolved. Keep private artifacts and their identifiers private.
+- For parallel reports, qualify IDs by source before merging. For example, North/SR-024 covers avatar storage and South/SR-024 covers email delivery. If North is canonical and SR-025 is free, retain North/SR-024 and map South/SR-024 to SR-025 with the original evidence. Apply the same rule to attempt IDs and filenames. Never renumber earlier records in place.
 
 ## Report a blocked recheck in one paragraph
 

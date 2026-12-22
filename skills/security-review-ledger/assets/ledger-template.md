@@ -4,6 +4,8 @@
 
 **Scope.** [Date, target revision or content digest, relevant changes, entry point, actor, asset and trust boundary. Name excluded paths.]
 
+**Coverage.** [For a broad review, list relevant surfaces, what was checked, what is waiting and what was excluded with a reason. Give the inventory source. For HTTP, identify the route and effective method. For an agent, identify the acting principal, tool and effect.]
+
 ## Scenario matrix
 
 | Scenario | Rule or open question | Current state | Latest attempt and evidence | Gap or next check |
@@ -19,11 +21,19 @@ For a brief answer, keep the decision, scope and matrix. Cite shared commands on
 | R1 | [Expected behavior for these inputs] | [Versioned policy, requirement or owner decision] |
 | H1 | [Question needing confirmation] | [Origin of hypothesis and who can decide it] |
 
+## Standards and decisions
+
+| Scenario and attempt or gap | Source, edition and control | Role and observable comparison | Result and boundary |
+| --- | --- | --- | --- |
+| [SR-001](#sr-001) / A1 | [Versioned source or pending verification] | [Adopted rule, protocol, review guidance or risk prompt. What should be compared?] | [Observed result, evidence or missing check. Name what this cannot prove.] |
+
+Fold an applicable mapping into its record for short reports. Keep hypotheses separate from adopted rules even in the opening summary.
+
 ## Checks performed
 
 | Scenario / attempt | Method and execution | Observed outcome | Evidence and bounds |
 | --- | --- | --- | --- |
-| [SR-001](#sr-001) / A1 | [Named test or inspection, target reached, comparison completed or blocked] | [Actual result] | [Evidence link, covered cases] |
+| [SR-001](#sr-001) / A1 | [Named test or inspection, launch, target, assertion or blocker] | [Actual result] | [Evidence link, covered cases] |
 
 ## Known gaps and follow-up
 
@@ -43,7 +53,7 @@ For a brief answer, keep the decision, scope and matrix. Cite shared commands on
 
 **Open work.** [Missing evidence, prerequisite, trigger for another review or corrective change and successful recheck that closed a finding.]
 
-**Optional standards mapping.** [Edition, identifier, project authority or background role, related attempt or gap, and limits.]
+**Traceability.** [Link any relevant control or gap above. For merged records, give the source ledger and original ID if different.]
 
 ## Next checks
 
