@@ -7,7 +7,7 @@ Describe the concrete problem and the resulting behavior. Link an issue if one e
 List the exact checks performed, their results and any limits. For instruction changes, describe the scenario, agent client and skill revision used (see `tests/agent-trials.md`). Mark checks that did not run.
 
 ```sh
-node --test --test-reporter=tap tests/skill-package.test.mjs examples/recipe-access/read-recipe.test.mjs examples/recheck-needed/read-recipe.test.mjs
+node --test --test-reporter=tap tests/skill-package.test.mjs examples/recipe-access/read-recipe.test.mjs tests/recipe-variants.test.mjs examples/recheck-needed/read-recipe.test.mjs examples/http-methods/draft.test.mjs examples/agent-actions/preview.test.mjs
 ```
 
 ## Review notes

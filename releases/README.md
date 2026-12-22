@@ -2,6 +2,7 @@
 
 Use the [GitHub Releases page](https://github.com/goAuD/security-review-ledger/releases) to check publication status. The links below preserve the notes and evidence for each version.
 
+- [v0.3.0 — HTTP methods, AI tool approvals and standards-based reviews](v0.3.0.md)
 - [v0.2.0 — Codex reviews and evidence-based rechecks](v0.2.0.md) · [Published release](https://github.com/goAuD/security-review-ledger/releases/tag/v0.2.0)
 - [v0.1.2 — standards references and review evidence](v0.1.2.md) · [Published release](https://github.com/goAuD/security-review-ledger/releases/tag/v0.1.2)
 - [v0.1.1 — evidence precision](v0.1.1.md) · [Published release](https://github.com/goAuD/security-review-ledger/releases/tag/v0.1.1)
@@ -20,15 +21,15 @@ Use a clean checkout at the tested commit. Substitute the intended version in th
 ```sh
 git status --porcelain
 git rev-parse HEAD
-git tag --list v0.2.0
-git ls-remote --tags origin refs/tags/v0.2.0
+git tag --list v0.3.0
+git ls-remote --tags origin refs/tags/v0.3.0
 ```
 
 Create and push only the annotated release tag. The [tag ruleset](https://github.com/goAuD/security-review-ledger/rules/26685521) blocks moving or deleting a published tag.
 
 ```sh
-git tag -a v0.2.0 -m "Security Review Ledger v0.2.0"
-git push origin refs/tags/v0.2.0
+git tag -a v0.3.0 -m "Security Review Ledger v0.3.0"
+git push origin refs/tags/v0.3.0
 ```
 
 ### 3. Verify and publish
@@ -38,7 +39,7 @@ From an empty temporary project, run the exact [installation command](../README.
 Back in the repository, create a draft from the existing tag.
 
 ```sh
-gh release create v0.2.0 --repo goAuD/security-review-ledger --verify-tag --draft --title "v0.2.0 — Codex reviews and evidence-based rechecks" --notes-file releases/v0.2.0.md
+gh release create v0.3.0 --repo goAuD/security-review-ledger --verify-tag --draft --title "v0.3.0 — HTTP methods, AI tool approvals and standards-based reviews" --notes-file releases/v0.3.0.md
 ```
 
 Add the exact CI run, tested commit, client versions, install results and remaining limits to the draft. Verify the draft and publish it. Confirm the public release points to the tested tag. Copy the final notes into this directory and link the published release in a documentation pull request. Keep the tag on the original tested commit.

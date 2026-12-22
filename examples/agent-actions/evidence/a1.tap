@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: P01 an approved preview invokes the tool once after consuming approval
+ok 1 - P01 an approved preview invokes the tool once after consuming approval
+  ---
+  duration_ms: 2.523311
+  type: 'test'
+  ...
+# Subtest: P02 data supplied by the model cannot add authority or change the tool
+ok 2 - P02 data supplied by the model cannot add authority or change the tool
+  ---
+  duration_ms: 0.606615
+  type: 'test'
+  ...
+# Subtest: P03 a matching approval cannot substitute for current editor access
+ok 3 - P03 a matching approval cannot substitute for current editor access
+  ---
+  duration_ms: 0.175513
+  type: 'test'
+  ...
+# Subtest: P04 approval must match every bound field and the current draft revision
+ok 4 - P04 approval must match every bound field and the current draft revision
+  ---
+  duration_ms: 0.278777
+  type: 'test'
+  ...
+# Subtest: P05 missing, expired and incomplete approvals stop before the tool
+ok 5 - P05 missing, expired and incomplete approvals stop before the tool
+  ---
+  duration_ms: 0.194951
+  type: 'test'
+  ...
+# Subtest: P06 another editor needs a fresh matching approval for each preview
+ok 6 - P06 another editor needs a fresh matching approval for each preview
+  ---
+  duration_ms: 0.233044
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.187237

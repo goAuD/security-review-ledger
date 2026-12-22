@@ -22,15 +22,15 @@ Use [Discussions](https://github.com/goAuD/security-review-ledger/discussions) f
 
    Use an EditorConfig-aware editor to keep UTF-8, LF line endings and two-space indentation. [.editorconfig](.editorconfig) controls editing defaults. [.gitattributes](.gitattributes) keeps checked-out text consistent across platforms. File digests in recorded reviews refer to exact bytes.
 
-3. Run the package checks and both examples from the repository root with Node.js 22.20 or later.
+3. Run the package checks and all four examples from the repository root with Node.js 22.20 or later.
 
    ```sh
-   node --test --test-reporter=tap tests/skill-package.test.mjs examples/recipe-access/read-recipe.test.mjs examples/recheck-needed/read-recipe.test.mjs
+   node --test --test-reporter=tap tests/skill-package.test.mjs examples/recipe-access/read-recipe.test.mjs tests/recipe-variants.test.mjs examples/recheck-needed/read-recipe.test.mjs examples/http-methods/draft.test.mjs examples/agent-actions/preview.test.mjs
    ```
 
-   The [package checks](tests/skill-package.test.mjs) verify the file inventory, licenses and inline resource links. When deliberately adding or removing a bundled file, update the inventory in the same change. Keep scratch files and private reviews outside the skill directory.
+   The [package checks](tests/skill-package.test.mjs) verify the file inventory, licenses, inline resource links and isolated first-review preparation for both clients. When deliberately adding or removing a bundled file, update the [inventory](tests/skill-files.mjs) in the same change. Keep scratch files and private reviews outside the skill directory.
 
-   For instruction or template changes, also try a relevant [agent trial](tests/agent-trials.md). Record what actually ran and what remains unverified. If you cannot run a check, explain that in the pull request.
+   For instruction or template changes, also try a relevant [agent trial](tests/agent-trials.md). For an independent first review, [prepare an isolated directory](tests/agent-trials.md#1-first-review) before launching the agent. Record what actually ran and what remains unverified. If you cannot run a check, explain that in the pull request.
 
 4. Commit and push your branch to your fork, then open a pull request against `main`. Explain the problem, the resulting behavior and the checks performed.
 
